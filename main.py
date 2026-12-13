@@ -98,7 +98,7 @@ def custom_loss_function(y_pred, y_true, ticket_price, penalty = 1.0):
 
     dQ_dP = grad_all[:, price_idx:price_idx+1]
 
-    custom_loss = torch.mean(dQ_dP ** 2)
+    custom_loss = torch.mean(torch.relu(dQ_dP) ** 2)
 
     return mse + (penalty * custom_loss)
 
